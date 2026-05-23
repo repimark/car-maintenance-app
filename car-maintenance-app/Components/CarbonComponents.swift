@@ -200,37 +200,30 @@ struct CarbonField: View {
 // MARK: - CarbonTabBar (fixed bottom: Garage / Log / + / Spend / Next)
 struct CarbonTabBar: View {
     @Binding var tab: AppTab
+    private let rowH: CGFloat = 44
 
     var body: some View {
-        VStack(spacing: 0) {
-            LinearGradient(
-                colors: [.clear, CarbonTheme.bg],
-                startPoint: .top, endPoint: .bottom
-            )
-            .frame(height: 36)
-            .allowsHitTesting(false)
-
-            HStack(spacing: 0) {
-                tabButton(.garage,    "Garage")
-                divider
-                tabButton(.log,       "Log")
-                divider
-                tabButton(.add,       "+")
-                divider
-                tabButton(.analytics, "Spend")
-                divider
-                tabButton(.reminders, "Next")
-            }
-            .background(CarbonTheme.bg)
-            .overlay(Rectangle().stroke(CarbonTheme.lineHi, lineWidth: 1))
-            .padding(.horizontal, 12)
-            .padding(.bottom, 34)
-            .background(CarbonTheme.bg)
+        HStack(spacing: 0) {
+            tabButton(.garage,    "Garage")
+            divider
+            tabButton(.log,       "Log")
+            divider
+            tabButton(.add,       "+")
+            divider
+            tabButton(.analytics, "Spend")
+            divider
+            tabButton(.reminders, "Next")
         }
+        .frame(height: rowH)
+        .background(CarbonTheme.bg)
+        .overlay(Rectangle().stroke(CarbonTheme.lineHi, lineWidth: 1))
+        .padding(.horizontal, 12)
+        .padding(.top, 8)
+        .background(CarbonTheme.bg)
     }
 
     private var divider: some View {
-        Rectangle().fill(CarbonTheme.lineHi).frame(width: 1)
+        Rectangle().fill(CarbonTheme.lineHi).frame(width: 1, height: rowH)
     }
 
     @ViewBuilder
@@ -239,6 +232,8 @@ struct CarbonTabBar: View {
         let isAdd = id == .add
         Button { tab = id } label: {
             ZStack(alignment: .top) {
+                (isAdd ? CarbonTheme.amber : Color.clear)
+                    .shadow(color: isAdd ? CarbonTheme.amber.opacity(0.4) : .clear, radius: 12)
                 if active && !isAdd {
                     Rectangle()
                         .fill(CarbonTheme.amber)
@@ -253,15 +248,12 @@ struct CarbonTabBar: View {
                     .foregroundStyle(isAdd
                         ? Color.black
                         : (active ? CarbonTheme.amber : CarbonTheme.textDim))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .background(isAdd ? CarbonTheme.amber : .clear)
-                    .shadow(color: isAdd ? CarbonTheme.amber.opacity(0.4) : .clear, radius: 12)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .frame(maxWidth: .infinity, minHeight: 42)
     }
 }
 

@@ -10,6 +10,28 @@ final class Router {
     var screen: Screen = .garage
     var carId: String? = nil
 
+    init() {
+        // Dev hook: `simctl launch ... --screen car --car m3` to preview a specific screen.
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "--car"), i + 1 < args.count {
+            carId = args[i + 1]
+        }
+        if let i = args.firstIndex(of: "--screen"), i + 1 < args.count {
+            switch args[i + 1] {
+            case "garage":    screen = .garage
+            case "car":       screen = .car
+            case "log":       screen = .log
+            case "add":       screen = .add
+            case "analytics": screen = .analytics
+            case "reminders": screen = .reminders
+            case "parts":     screen = .parts
+            case "fuel":      screen = .fuel
+            case "addFuel":   screen = .addFuel
+            default: break
+            }
+        }
+    }
+
     func openCar(_ id: String) { carId = id; screen = .car }
     func showLog()       { screen = .log }
     func showAdd()       { screen = .add }
